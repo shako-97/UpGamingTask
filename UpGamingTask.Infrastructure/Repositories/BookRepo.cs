@@ -1,5 +1,5 @@
-﻿using UpGamingTask.Application.Interfaces;
-using UpGamingTask.Domain.Entities;
+﻿using UpGamingTask.Domain.Entities;
+using UpGamingTask.Domain.Interfaces;
 using UpGamingTask.Infrastructure.Data;
 
 namespace UpGamingTask.Infrastructure.Repositories
@@ -21,17 +21,38 @@ namespace UpGamingTask.Infrastructure.Repositories
 			return book;
 		}
 
-		public IEnumerable<Book> GetAll()
+		public IEnumerable<Book> GetAll(int? year, string sortBy)
 		{
-			return _books;
+			var result = _books;
+			if (year.HasValue)
+			{
+				result = result.Where(x => x.PublicationYear == year.Value).ToList();
+			}
+
+			if (string.IsNullOrEmpty(sortBy))
+			{
+				result.OrderBy(x => x.Title == sortBy);
+			}
+
+			return result;
+		}
+		public IEnumerable<Book>? GetBooksByAuthorId(int authorId)
+		{
+			return _books.Where(x => x.AuthorId == authorId);
 		}
 
-		public IEnumerable<Book> GetBooksByAuthorId(int authorId)
+		public void Update(Book book)
 		{
-			return  _books.Where(x => x.AuthorId == authorId);
-			
+			var entity = _books.First(x => x.ID == book.ID);
+			entity.AuthorId = book.AuthorId;
+			entity.Title = book.Title;
+			entity.PublicationYear = book.PublicationYear;
 		}
 
+		public Book? GetById(int Id)
+		{
+			return _books.FirstOrDefault(x => x.ID == Id);
+		}
 		private int GenerateId()
 		{
 			return _books.Count + 1;

@@ -1,5 +1,5 @@
-﻿using UpGamingTask.Application.Interfaces;
-using UpGamingTask.Domain.Entities;
+﻿using UpGamingTask.Domain.Entities;
+using UpGamingTask.Domain.Interfaces;
 using UpGamingTask.Infrastructure.Data;
 
 namespace UpGamingTask.Infrastructure.Repositories

@@ -1,6 +1,6 @@
 ﻿using UpGamingTask.Domain.Entities;
 
-namespace UpGamingTask.Application.Interfaces
+namespace UpGamingTask.Domain.Interfaces
 {
 	public interface IAuthorRepo
 	{

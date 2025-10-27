@@ -14,5 +14,11 @@
 			AuthorId = authorId;
 			PublicationYear = publicationYear;
 		}
+		public void ChangeDetails(string title, int authorId, int publicationYear)
+		{
+			Title = title;
+			AuthorId = authorId;
+			PublicationYear = publicationYear;
+		}
 	}
 }

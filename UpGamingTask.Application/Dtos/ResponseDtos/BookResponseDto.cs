@@ -10,7 +10,7 @@ namespace UpGamingTask.Application.Dtos.ResponseDtos
 		public int PublicationYear { get; set; }
 		public string AuthorName { get; set; } = string.Empty;
 
-        public BookResponseDto(Book book, string? authorName)
+        public BookResponseDto(Book book, string authorName)
         {
 			ID = book.ID;
 			Title = book.Title;
